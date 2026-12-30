@@ -7,6 +7,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Собери свой Новый год</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://belaya-svetlana.github.io/novyi-god/">
+<meta property="og:title" content="Интерактивная открытка: ваш прогноз на 2027">
+<meta property="og:description" content="Украсьте ёлку, дождитесь курантов и узнайте, что вас ждёт">
+<meta property="og:image" content="https://belaya-svetlana.github.io/novyi-god/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="claude:search" content="Новогодняя игра-поздравление на телефоне: написать своё имя (или пропустить), выбрать роль за столом, нарядить ёлку пятью игрушками, запустить куранты и получить шуточное предсказание на 2027 год с салютом. Киношные зимние сцены со снегом, искрами и звуком, интерактивная открытка для семьи.">
 <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -160,7 +167,7 @@ textarea{width:100%;height:80px;margin-bottom:6px;border-radius:12px;padding:8px
     <div>
       <textarea id="manual" readonly aria-label="Текст для отправки"></textarea>
       <div class="row">
-        <button class="main" id="share" disabled>💌 Отправить близким</button>
+        <button class="main" id="share" disabled>💌 Отправить близким открытку</button>
         <button id="again">Ещё раз</button>
       </div>
       <a class="order" id="order" href="https://t.me/belayasveta" target="_blank" rel="noopener noreferrer"><u>Заказать именную интерактивную открытку на любой праздник</u></a>
@@ -398,18 +405,13 @@ function result(){
   $('cardTitle').textContent=who?who+', твой 2027-й':'Твой 2027-й';
   $('pred').innerHTML=lines.map(l=>'<p>'+l+'</p>').join('');
   $('pred').hidden=true;$('open').hidden=false;
-  /* на GitHub берём адрес самой страницы, в предпросмотре Claude - ссылку на артефакт */
-  const link=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)?location.origin+location.pathname:'https://claude.ai/artifact/EirJoPjp4jPm1FncxM3iRU';
-  plain='🎄 '+(who?who+', мой':'Мой')+' прогноз на 2027:\n\n'+lines.join('\n')+'\n\nОткрой и узнай свой: '+link;
-  $('share').disabled=true;$('share').textContent='💌 Отправить близким';$('manual').style.display='none';
+  plain='🎄 С наступающим Новым годом!\nПусть в 2027-м будет много здоровья, тепла и приятных сюрпризов, а близкие всегда будут рядом ✨\n\nДарю тебе интерактивную открытку с прогнозом на 2027 год 🔮\nУкрась ёлку, дождись курантов и узнай, что тебя ждёт. Это займёт пару минут, регистрация и оплата не нужны.\n\nОткрыть открытку 👇\nhttps://belaya-svetlana.github.io/novyi-god/';
+  $('share').disabled=true;$('share').textContent='💌 Отправить близким открытку';$('manual').style.display='none';
   go('s5');$('flash').classList.remove('go');salute();
 }
 $('open').onclick=()=>{$('open').hidden=true;$('pred').hidden=false;$('pred').classList.add('in');$('pred').scrollTop=0;$('share').disabled=false;noise(.45,3500,.07,0,1200)};
 $('goatTap').onclick=()=>{audio();bleat();const[x,y]=at(700,1550);for(let i=0;i<22;i++)spark(x+Math.random()*120-60,y,{dx:Math.random()*2-1,dy:-Math.random()*1.6,g:.06,d:.03,r:4+Math.random()*6,img:SNOW})};
-$('share').onclick=async()=>{
-  try{await navigator.clipboard.writeText(plain);$('share').textContent='Скопировано! Вставьте в чат'}
-  catch(e){const m=$('manual');m.value=plain;m.style.display='block';m.select();$('share').textContent='Скопируйте текст выше'}
-};
+$('share').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(plain),'_blank','noopener,noreferrer')};
 $('again').onclick=()=>{
   timers.forEach(clearTimeout);timers=[];toys=[];draw();
   document.querySelectorAll('.lamp').forEach(l=>l.remove());LAMPS.forEach(l=>delete l.on);
